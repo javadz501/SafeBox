@@ -1,0 +1,59 @@
+name: SafeBox Build
+
+on:
+  push:
+    branches:
+      - SafeBox
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: safebox-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and publish APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build FOSS debug APK
+        run: ./gradlew --no-daemon --stacktrace assembleFossDebug
+
+      - name: Locate APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_path="$(find app/build/outputs/apk/foss/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$apk_path"
+          echo "path=$apk_path" >> "$GITHUB_OUTPUT"
+          sha256sum "$apk_path"
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: safebox-v0.10.1-build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: SafeBox 0.10.1 - Build ${{ github.run_number }}
+          body: |
+            First SafeBox test build.
+
+            - Variant: FOSS Debug
+            - Source branch: ${{ github.ref_name }}
+            - Commit: ${{ github.sha }}
+            - This APK is debug-signed and intended for installation/testing.
+          prerelease: true
+          files: ${{ steps.apk.outputs.path }}

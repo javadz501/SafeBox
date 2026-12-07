@@ -85,11 +85,11 @@ android {
         def flavorName = variant.productFlavors[0].name
         if (flavorName == "appcenter") {
             variant.outputs.configureEach { output ->
-                outputFileName = "Amarok-v${variant.versionName}.apk"
+                outputFileName = "SafeBox-v${variant.versionName}.apk"
             }
         } else {
             variant.outputs.configureEach { output ->
-                outputFileName = "Amarok-v${variant.versionName}-${flavorName}.apk"
+                outputFileName = "SafeBox-v${variant.versionName}-${flavorName}.apk"
             }
         }
     }
