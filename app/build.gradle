@@ -13,12 +13,12 @@ def getGitHash = { ->
 
 android {
     defaultConfig {
-        applicationId "deltazero.amarok"
+        applicationId "deltazero.amarok.fork"
         minSdkVersion 26
         targetSdkVersion 36
         compileSdk = 36
-        versionCode 124
-        versionName "0.10.1"
+        versionCode 125
+        versionName "0.10.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 

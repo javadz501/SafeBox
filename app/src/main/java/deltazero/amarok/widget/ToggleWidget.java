@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.util.Log;
 import android.widget.RemoteViews;
 
+import deltazero.amarok.BuildConfig;
 import deltazero.amarok.Hider;
 import deltazero.amarok.R;
 import deltazero.amarok.ui.SecurityAuthForQSActivity;
@@ -16,7 +17,7 @@ import deltazero.amarok.utils.SecurityUtil;
 
 public class ToggleWidget extends AppWidgetProvider {
     private static final String TAG = "ToggleWidget";
-    private static final String ACTION_TOGGLE = "deltazero.amarok.widget.ACTION_TOGGLE";
+    private static final String ACTION_TOGGLE = BuildConfig.APPLICATION_ID + ".widget.ACTION_TOGGLE";
     public static boolean initialized = false;
 
     /**

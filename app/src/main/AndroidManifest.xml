@@ -159,9 +159,9 @@
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="deltazero.amarok.HIDE" />
-                <action android:name="deltazero.amarok.UNHIDE" />
-                <action android:name="deltazero.amarok.TOGGLE" />
+                <action android:name="${applicationId}.HIDE" />
+                <action android:name="${applicationId}.UNHIDE" />
+                <action android:name="${applicationId}.TOGGLE" />
             </intent-filter>
         </receiver>
         <receiver
@@ -169,7 +169,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="deltazero.amarok.widget.ACTION_TOGGLE" />
+                <action android:name="${applicationId}.widget.ACTION_TOGGLE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

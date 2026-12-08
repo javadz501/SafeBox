@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.util.Log;
 import android.widget.Toast;
 
+import deltazero.amarok.BuildConfig;
 import deltazero.amarok.Hider;
 import deltazero.amarok.R;
 import deltazero.amarok.ui.SecurityAuthForQSActivity;
@@ -13,9 +14,9 @@ import deltazero.amarok.utils.SecurityUtil;
 
 public class ActionReceiver extends BroadcastReceiver {
 
-    public static final String ACTION_HIDE = "deltazero.amarok.HIDE";
-    public static final String ACTION_UNHIDE = "deltazero.amarok.UNHIDE";
-    public static final String ACTION_TOGGLE = "deltazero.amarok.TOGGLE";
+    public static final String ACTION_HIDE = BuildConfig.APPLICATION_ID + ".HIDE";
+    public static final String ACTION_UNHIDE = BuildConfig.APPLICATION_ID + ".UNHIDE";
+    public static final String ACTION_TOGGLE = BuildConfig.APPLICATION_ID + ".TOGGLE";
 
     @Override
     public void onReceive(Context context, Intent intent) {
